@@ -1,460 +1,518 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of Chi Bao - Data Analytics, Web, Machine Learning and AI projects">
-    <meta name="keywords" content="Chi Bao, Data Science, AI, Machine Learning, Data Analyst, Portfolio">
-    <meta name="author" content="Chi Bao">
-    <title>Chi Bao - Portfolio</title>
+    <title>Chi Bao | Data · Supply Chain · Fintech</title>
+    <meta name="description" content="Nguyen Pham Chi Bao: Data Analyst, Analytics Engineer & ML practitioner focused on Supply Chain and Fintech. Case studies in logistics performance, customer risk scoring and MLOps.">
+    <meta name="keywords" content="Chi Bao, Data Analyst, Analytics Engineer, Machine Learning, Supply Chain, Logistics, Fintech, Power BI, Python, SQL">
+    <meta name="author" content="Nguyen Pham Chi Bao">
+    <meta property="og:title" content="Chi Bao | Data for Supply Chain & Fintech">
+    <meta property="og:description" content="Data Analyst · Analytics Engineer · ML. Turning operational and financial data into decisions.">
+    <meta property="og:image" content="images/logistics-delivery-project6.png">
+    <meta name="theme-color" content="#070b14">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script>
+        // Apply saved theme before paint to avoid a flash
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+        })();
+    </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <!-- Navbar -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ================= NAV ================= -->
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="#hero" class="logo">ChiBao<span>.</span></a>
+            <a href="#hero" class="logo"><span class="logo-mark">CB</span><span>chibao<span class="logo-dot">.data</span></span></a>
 
             <ul class="nav-links">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
+                <li><a href="#focus">Focus</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#awards">Awards</a></li>
+                <li><a href="#process">Process</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-
-                <li class="theme-toggle-li">
-                    <div class="theme-toggle">
-                        <input type="checkbox" id="theme-switch">
-                        <label for="theme-switch" class="toggle-label" aria-label="Toggle theme">
-                            <span class="toggle-slider"></span>
-                        </label>
-                    </div>
-                </li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#contact" class="nav-cta">Let's talk</a></li>
             </ul>
 
-            <button class="menu-toggle" aria-label="Open menu">
-                <i class="fas fa-bars"></i>
-            </button>
+            <div class="nav-actions">
+                <button class="icon-btn theme-btn" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero -->
-    <section id="hero" class="hero">
-        <div class="hero-bg"></div>
-        <div class="particles" id="particles-js"></div>
+    <!-- ================= HERO ================= -->
+    <header id="hero" class="hero">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-glow g1" aria-hidden="true"></div>
+        <div class="hero-glow g2" aria-hidden="true"></div>
 
         <div class="container hero-layout">
             <div class="hero-content">
-                <p class="eyebrow">Data Science Portfolio</p>
+                <div class="status-pill">
+                    <span class="pulse"></span> Open to DA · AE · ML roles in Supply Chain &amp; Fintech
+                </div>
 
-                <h1>Hello, I'm <span>Chi Bao</span></h1>
+                <h1>
+                    I turn <span class="hl-amber">shipments</span> and
+                    <span class="hl-green">transactions</span><br>
+                    into decisions.
+                </h1>
 
-                <p class="hero-quote">
-                    Turning data into insights, code into solutions.
+                <p class="hero-lead">
+                    Hi, I'm <strong>Chi Bao</strong>, a Data Science student at IUH building
+                    end-to-end data products: from messy raw data, to clean models and dashboards,
+                    to the one number a manager needs to act on.
                 </p>
 
-                <h2>
-                    I am a <span id="typed"></span><span id="typed-cursor">|</span>
-                </h2>
+                <div class="role-rotator" aria-live="polite">
+                    <span class="mono">&gt; role:</span>
+                    <span id="role-text" class="mono role-text">Data Analyst</span><span class="caret">▍</span>
+                </div>
 
                 <div class="hero-actions">
-                    <a href="#projects" class="btn">
-                        <i class="fas fa-layer-group"></i> View Projects
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fa-solid fa-layer-group"></i> Explore case studies
                     </a>
-
-                    <a href="#contact" class="btn btn-outline">
-                        <i class="fas fa-envelope"></i> Contact Me
+                    <a href="#contact" class="btn btn-ghost">
+                        <i class="fa-regular fa-paper-plane"></i> Contact me
                     </a>
                 </div>
 
                 <div class="hero-social">
-                    <a href="https://github.com/ChiBao-v" target="_blank" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/ch%C3%AD-b%E1%BA%A3o-394bb535a/" target="_blank" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-
-                    <a href="https://www.facebook.com/chi.bao.98478672/?locale=vi_VN" target="_blank" aria-label="Facebook">
-                        <i class="fab fa-facebook"></i>
-                    </a>
+                    <a href="https://github.com/ChiBao-v" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/ch%C3%AD-b%E1%BA%A3o-394bb535a/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/chi.bao.98478672/?locale=vi_VN" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="mailto:nguyenphamchibao757@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
                 </div>
             </div>
 
-            <div class="hero-card">
-                <img src="images/profile.jpg" alt="Chi Bao" class="profile-img">
+            <!-- Mini "control tower" dashboard -->
+            <div class="hero-dash" aria-label="Highlights from my projects">
+                <div class="dash-head">
+                    <div class="dash-dots"><i></i><i></i><i></i></div>
+                    <span class="mono">portfolio_control_tower.pbix</span>
+                    <span class="live mono"><span class="pulse"></span>LIVE</span>
+                </div>
 
-                <div class="hero-card-info">
-                    <h3>Nguyen Pham Chi Bao</h3>
-                    <p>Data Science Student</p>
+                <div class="dash-profile">
+                    <img src="images/profile.jpg" alt="Nguyen Pham Chi Bao" loading="eager">
+                    <div>
+                        <strong>Nguyen Pham Chi Bao</strong>
+                        <span>Data Science @ IUH · GPA 3.53</span>
+                    </div>
+                </div>
 
-                    <div class="quick-stats">
-                        <div>
-                            <strong>3.53</strong>
-                            <span>GPA</span>
-                        </div>
+                <div class="dash-kpis">
+                    <div class="kpi">
+                        <span class="kpi-label">Delay rate · after ETA fix</span>
+                        <span class="kpi-value"><span data-count="51.4" data-decimals="1">0</span>%</span>
+                        <span class="kpi-delta down"><i class="fa-solid fa-arrow-down"></i> 10.1 pp</span>
+                    </div>
+                    <div class="kpi">
+                        <span class="kpi-label">Churn recall · tuned</span>
+                        <span class="kpi-value"><span data-count="0.76" data-decimals="2">0</span></span>
+                        <span class="kpi-delta up"><i class="fa-solid fa-arrow-up"></i> from 0.53</span>
+                    </div>
+                </div>
 
-                        <div>
-                            <strong>Intermediate</strong>
-                            <span>English</span>
-                        </div>
-
-                        <div>
-                            <strong>4+</strong>
-                            <span>Tracks</span>
-                        </div>
+                <div class="dash-chart">
+                    <div class="chart-head">
+                        <span>Delay rate by scenario</span>
+                        <span class="mono muted">logistics · what-if</span>
+                    </div>
+                    <div class="bars">
+                        <div class="bar-row"><span>Current</span><div class="bar"><i style="--w:61.6%" class="b-base"></i></div><b>61.6%</b></div>
+                        <div class="bar-row"><span>Top 10 routes</span><div class="bar"><i style="--w:58.5%"></i></div><b>58.5%</b></div>
+                        <div class="bar-row"><span>Top 5 carriers</span><div class="bar"><i style="--w:57.7%"></i></div><b>57.7%</b></div>
+                        <div class="bar-row"><span>Top 5 customers</span><div class="bar"><i style="--w:51.9%"></i></div><b>51.9%</b></div>
+                        <div class="bar-row best"><span>Fix ETA rule</span><div class="bar"><i style="--w:51.4%"></i></div><b>51.4%</b></div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- About -->
-    <section id="about" class="section">
-        <div class="container two-column">
-            <div>
-                <p class="section-kicker">About Me</p>
-                <h2 class="section-title left">
-                    Building data products with clear insights
-                </h2>
-            </div>
-
-            <div class="section-text about-box">
-                <p>
-                    I'm a Data Science student at Industrial University of Ho Chi Minh City (IUH),
-                    interested in Data Analytics, Data Engineering, Machine Learning and AI applications.
-                    I enjoy transforming raw data into dashboards, predictive models and practical software solutions.
-                </p>
-
-                <div class="personal-info-grid">
-                    <p><strong>Full Name:</strong> Nguyen Pham Chi Bao</p>
-                    <p><strong>Location:</strong> Ho Chi Minh City, Vietnam</p>
-                    <p><strong>Phone:</strong> +84 379 439 757</p>
-
-                    <p>
-                        <strong>Email:</strong>
-                        <a href="mailto:nguyenphamchibao757@gmail.com">
-                            nguyenphamchibao757@gmail.com
-                        </a>
-                    </p>
-
-                    <p>
-                        <strong>GitHub:</strong>
-                        <a href="https://github.com/ChiBao-v" target="_blank">
-                            github.com/ChiBao-v
-                        </a>
-                    </p>
-
-                    <p>
-                        <strong>LinkedIn:</strong>
-                        <a href="https://www.linkedin.com/in/ch%C3%AD-b%E1%BA%A3o-394bb535a/" target="_blank">
-                            linkedin.com/in/chi-bao
-                        </a>
-                    </p>
-                </div>
+        <!-- Ticker tape -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>DELAY_RATE <b class="dn">61.6% ▼ 10.1pp</b></span>
+                <span>ETA_INFEASIBLE <b class="warn">74.3%</b></span>
+                <span>CHURN_RECALL <b class="up">0.53 → 0.76 ▲</b></span>
+                <span>ROC_AUC <b class="up">0.842</b></span>
+                <span>TOP5_CUSTOMER_SHARE <b class="warn">78.5%</b></span>
+                <span>CARRIERS_UNDERPERFORMING <b class="dn">3 / 24</b></span>
+                <span>CNN_ACCURACY <b class="up">95%</b></span>
+                <span>ATTRITION <b class="warn">19.9%</b></span>
+                <span>SALES_VS_TARGET <b class="up">100.1%</b></span>
+                <span>GPA <b class="up">3.53</b></span>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!-- Education -->
-    <section id="education" class="section soft-section">
-        <div class="container">
-            <h2 class="section-title">Education</h2>
+    <main>
+        <!-- ================= FOCUS ================= -->
+        <section id="focus" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <p class="kicker"><span class="mono">01</span> Focus</p>
+                    <h2>Two domains. Three ways I add value.</h2>
+                    <p class="section-sub">
+                        I'm building my career where data decides money and movement:
+                        <strong>supply chain</strong> and <strong>fintech</strong>.
+                    </p>
+                </div>
 
-            <div class="timeline-card">
-                <div class="timeline-icon">
-                    <i class="fas fa-graduation-cap"></i>
+                <div class="domain-grid">
+                    <article class="domain-card supply reveal">
+                        <div class="domain-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                        <h3>Supply Chain &amp; Logistics</h3>
+                        <p>Delivery performance, ETA planning, carrier scorecards and the KPIs that run a control tower.</p>
+                        <ul class="check-list">
+                            <li>OTIF / delay-rate root cause</li>
+                            <li>Carrier &amp; route performance indices</li>
+                            <li>What-if impact simulation</li>
+                            <li>Demand &amp; inventory analytics</li>
+                        </ul>
+                        <button class="domain-link" data-filter-jump="supply">See supply-chain work <i class="fa-solid fa-arrow-right"></i></button>
+                    </article>
+
+                    <article class="domain-card fintech reveal">
+                        <div class="domain-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Fintech &amp; Customer Risk</h3>
+                        <p>Scoring customers, explaining model decisions and shipping models that can be audited.</p>
+                        <ul class="check-list">
+                            <li>Churn &amp; credit-style risk scoring</li>
+                            <li>Explainable ML (SHAP)</li>
+                            <li>Business-driven threshold tuning</li>
+                            <li>Reproducible MLOps pipelines</li>
+                        </ul>
+                        <button class="domain-link" data-filter-jump="fintech">See fintech-ready work <i class="fa-solid fa-arrow-right"></i></button>
+                    </article>
+                </div>
+
+                <div class="role-grid">
+                    <div class="role-card reveal">
+                        <span class="role-tag mono">DA</span>
+                        <h4>Data Analyst</h4>
+                        <p>Ask the right question, find the root cause, tell the story in one page.</p>
+                        <div class="chips"><span>SQL</span><span>Python</span><span>Power BI</span><span>DAX</span></div>
+                    </div>
+                    <div class="role-card reveal">
+                        <span class="role-tag mono">AE</span>
+                        <h4>Analytics Engineer</h4>
+                        <p>Clean, modelled, trustworthy data: star schemas, tested metrics, pipelines.</p>
+                        <div class="chips"><span>Star schema</span><span>PostgreSQL</span><span>Airflow</span><span>DVC</span></div>
+                    </div>
+                    <div class="role-card reveal">
+                        <span class="role-tag mono">ML</span>
+                        <h4>ML Practitioner</h4>
+                        <p>Models tuned for the business cost, then explained, served and monitored.</p>
+                        <div class="chips"><span>XGBoost</span><span>SHAP</span><span>MLflow</span><span>FastAPI</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EXPERIENCE ================= -->
+        <section id="experience" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="kicker"><span class="mono">02</span> Experience</p>
+                    <h2>Shipping dashboards for real supply chains</h2>
+                    <p class="section-sub">Where the portfolio stops being practice: enterprise WMS &amp; TMS data, real clients, real UAT sign-offs.</p>
+                </div>
+
+                <article class="exp-card reveal">
+                    <div class="exp-side">
+                        <img class="exp-logo" src="images/smartlog-logo.png" alt="Smartlog logo">
+                        <div>
+                            <h3>Smartlog</h3>
+                            <p class="muted">Supply-chain software · WMS · TMS · Control Tower</p>
+                        </div>
+                        <div class="exp-meta">
+                            <span><i class="fa-regular fa-calendar"></i> 2026 to Present</span>
+                            <span><i class="fa-solid fa-location-dot"></i> Ho Chi Minh City</span>
+                        </div>
+                        <div class="exp-stats">
+                            <div><strong>100%</strong><span>UAT test cases passed</span></div>
+                            <div><strong>6</strong><span>Control Tower views delivered</span></div>
+                        </div>
+                        <div class="exp-tools">
+                            <img src="images/icons/clickhouse.svg" alt="" title="ClickHouse"><img src="images/icons/metabase.svg" alt="" title="Metabase"><img src="images/icons/excel.svg" alt="" title="Excel"><img src="images/icons/python.svg" alt="" title="Python"><img src="images/icons/git.svg" alt="" title="Git">
+                        </div>
+                    </div>
+
+                    <div class="exp-main">
+                        <div class="exp-role">
+                            <h4>Data Analyst</h4>
+                            <span class="tag supply">Supply Chain Control Tower · BI</span>
+                        </div>
+
+                        <div class="exp-project">
+                            <div class="exp-project-head">
+                                <span class="exp-dot amber"></span>
+                                <strong>Transport Control Tower (TMS) for a multinational electronics manufacturer</strong>
+                            </div>
+                            <ul>
+                                <li>Main data analyst across the full delivery cycle (TO-BE design, data layer, dashboards, UAT) on transport data produced by the client's <b>Auto Planning route optimizer</b>.</li>
+                                <li>Turned operational questions into a KPI framework covering <b>planning accuracy</b> (planned vs executed trips), <b>fill rate</b>, <b>cost per CBM</b>, <b>SLA compliance</b> and <b>carrier impact</b>, with one shared glossary as the single source of truth.</li>
+                                <li>Built and performance-tuned the <b>ClickHouse SQL views</b> behind 6 dashboard views, fed by CDC from the production TMS.</li>
+                                <li>Used the dashboards to give the client <b>actionable insights</b>: flagged risks in planning accuracy, fill rate and cost per CBM, helping operations adjust planning behaviour toward the <b>most profitable way to run the fleet</b>.</li>
+                                <li>Cross-checked every KPI against an independent rule set recomputed from raw TMS exports, so each number could be reconciled before sign-off.</li>
+                                <li>Prepared test scenarios, UAT checklists, daily progress reports and the user guide, and supported the client team through UAT: <b>100% of test cases passed</b>.</li>
+                            </ul>
+                        </div>
+
+                        <div class="exp-project">
+                            <div class="exp-project-head">
+                                <span class="exp-dot green"></span>
+                                <strong>Data quality for warehouse (WMS) dashboards of a global FMCG company</strong>
+                            </div>
+                            <ul>
+                                <li>Reconciled warehouse KPIs row by row against source WMS data, tracing every gap back to the records that caused it.</li>
+                                <li>Caught and documented logic defects in the <b>Transaction Move</b>, <b>Warehouse Utilization</b> and <b>Dock</b> views, each with its root cause and the affected scope.</li>
+                                <li>Turned the reconciled numbers into <b>insights for the client</b>: surfaced operational risks in capacity, dock activity and stock movements early, so the team could adjust how the warehouse runs and protect its margin.</li>
+                            </ul>
+                        </div>
+
+                        <div class="exp-skills">
+                            <span>KPI framework</span><span>SLA &amp; fill rate</span><span>ClickHouse SQL views</span><span>Data reconciliation</span>
+                            <span>Root-cause analysis</span><span>UAT &amp; sign-off</span><span>Stakeholder communication</span><span>AI-assisted delivery</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= PROJECTS ================= -->
+        <section id="projects" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="kicker"><span class="mono">03</span> Case studies</p>
+                    <h2>Work that ends in a decision</h2>
+                    <p class="section-sub">Click any project to open the full case study: problem, approach, results, dashboards and the live README from GitHub.</p>
+                </div>
+
+                <div class="filters" role="tablist" aria-label="Filter projects">
+                    <button class="filter active" data-filter="all">All</button>
+                    <button class="filter" data-filter="supply"><i class="fa-solid fa-truck-fast"></i> Supply Chain</button>
+                    <button class="filter" data-filter="fintech"><i class="fa-solid fa-chart-line"></i> Fintech-ready</button>
+                    <button class="filter" data-filter="da">DA</button>
+                    <button class="filter" data-filter="ae">AE</button>
+                    <button class="filter" data-filter="ml">ML</button>
+                    <button class="filter" data-filter="ai">AI / LLM</button>
+                </div>
+
+                <div class="project-grid" id="project-grid"></div>
+            </div>
+        </section>
+
+        <!-- ================= PROCESS ================= -->
+        <section id="process" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <p class="kicker"><span class="mono">04</span> How I work</p>
+                    <h2>From raw rows to a recommendation</h2>
+                    <p class="section-sub">Five steps, shown on a real project: the logistics delivery analysis. Click a step, or watch the data flow through.</p>
+                </div>
+
+                <div class="flow reveal">
+                    <div class="flow-track" aria-hidden="true">
+                        <span class="flow-fill"></span>
+                        <span class="flow-pulse"></span>
+                    </div>
+                    <div class="flow-steps" role="tablist" aria-label="Process steps" id="flow-steps"></div>
+                </div>
+
+                <div class="flow-panel reveal" id="flow-panel" role="tabpanel" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- ================= SKILLS ================= -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="kicker"><span class="mono">05</span> Toolkit</p>
+                    <h2>Skills, grouped by the job they do</h2>
+                </div>
+
+                <div class="skills-grid" id="skills-grid"></div>
+
+                <div class="domain-strip reveal">
+                    <span class="domain-strip-label mono">Domain knowledge</span>
+                    <div class="chips lg">
+                        <span>WMS / SWM</span><span>TMS</span><span>Inbound · Outbound</span><span>Inventory</span>
+                        <span>Auto Planning</span><span>Delivery KPIs &amp; OTIF</span><span>Carrier scoring</span>
+                        <span>Customer risk</span><span>UAT &amp; data reconciliation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= JOURNEY ================= -->
+        <section id="journey" class="section">
+            <div class="container journey-layout">
+                <div>
+                    <div class="section-head left">
+                        <p class="kicker"><span class="mono">06</span> Journey</p>
+                        <h2>Education</h2>
+                    </div>
+                    <div class="edu-card reveal">
+                        <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div>
+                            <h3>Industrial University of Ho Chi Minh City (IUH)</h3>
+                            <p class="muted">B.Sc. Data Science · 08/2022 to Present</p>
+                            <div class="edu-stats">
+                                <div><strong>3.53</strong><span>GPA / 4.0</span></div>
+                                <div><strong>575</strong><span>TOEIC</span></div>
+                                <div><strong>7+</strong><span>projects</span></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div>
-                    <h3>Ho Chi Minh City University of Industry (IUH)</h3>
-                    <p>08/2022 - Present | Major: Data Science</p>
-                    <p>GPA: 3.53/4.0 | TOEIC: 575</p>
+                    <div class="section-head left">
+                        <p class="kicker">&nbsp;</p>
+                        <h2>Awards &amp; certificates</h2>
+                    </div>
+                    <div class="award-list">
+                        <!-- TODO: replace div with <a href="COURSERA_LINK" target="_blank" rel="noopener"> once the share link is available -->
+                        <div class="award reveal">
+                            <i class="fa-solid fa-certificate"></i>
+                            <div><strong>Google Advanced Data Analytics Certificate</strong><span>Coursera · Google</span></div>
+                        </div>
+                        <a class="award reveal" href="https://coursera.org/share/6b92c182998d89df0884185c8a5c3595" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-certificate"></i>
+                            <div><strong>Google Data Analytics Certificate</strong><span>Coursera · Google</span></div>
+                            <i class="fa-solid fa-arrow-up-right-from-square ext"></i>
+                        </a>
+                        <a class="award reveal" href="https://drive.google.com/file/d/1GxlXG-kNW6WbeNo119FzsQtoK6GIEVqJ/view?usp=drive_link" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-award"></i>
+                            <div><strong>Young Scientists Conference 2025</strong><span>Research paper</span></div>
+                            <i class="fa-solid fa-arrow-up-right-from-square ext"></i>
+                        </a>
+                        <a class="award reveal" href="https://drive.google.com/file/d/1HeokfU_4Iyr1ab5Z4UttNvWWauSI6UYi/view?usp=drive_link" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-award"></i>
+                            <div><strong>Young Scientists Conference 2024</strong><span>Research paper</span></div>
+                            <i class="fa-solid fa-arrow-up-right-from-square ext"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects -->
-    <section id="projects" class="section">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-kicker">Selected Work</p>
-                <h2 class="section-title">Projects</h2>
-            </div>
-
-            <div class="project-tabs" role="tablist" aria-label="Project categories">
-                <button class="project-tab active" data-filter="all">All</button>
-                <button class="project-tab" data-filter="da">
-                    <i class="fas fa-chart-line"></i> DA
-                </button>
-                <button class="project-tab" data-filter="web">
-                    <i class="fas fa-code"></i> Web
-                </button>
-                <button class="project-tab" data-filter="ml">
-                    <i class="fas fa-project-diagram"></i> Machine Learning
-                </button>
-                <button class="project-tab" data-filter="ai">
-                    <i class="fas fa-robot"></i> AI
-                </button>
-            </div>
-
-            <div class="project-grid">
-                <!-- Project 1 -->
-                <article class="project-card" data-category=" ai">
-                    <a href="https://github.com/ChiBao-v/Rice-Leaf-Disease-Classification" target="_blank">
-                        <div class="project-media">
-                            <img src="images/rice_leaf_disease_project1.png" alt="Rice Leaf Disease Classification" class="project-img">
-                            <span class="project-badge"> AI</span>
-                        </div>
-
-                        <div class="project-body">
-                            <h3>Rice Leaf Disease Classification</h3>
-
-                            <p>
-                                Deep learning model for classifying rice leaf diseases using CNN
-                                and transfer learning techniques.
-                            </p>
-
-                            <div class="tech-stack">
-                                <span>Python</span>
-                                <span>CNN</span>
-                                <span>Transfer Learning</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-
-                <!-- Project 2 -->
-                <article class="project-card" data-category="da">
-                    <a href="https://github.com/ChiBao-v/hr-analytics-workforce-performance" target="_blank">
-                        <div class="project-media">
-                            <img src="images/hr-analytics-project2.png" alt="HR Analytics Workforce Performance Dashboard" class="project-img">
-                            <span class="project-badge">DA</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>HR Analytics: Workforce Performance</h3>
-                            <p>
-                                End-to-end HR analytics project combining SQL, Python EDA,
-                                and Power BI dashboards to uncover workforce and business insights.
-                            </p>
-                            <div class="tech-stack">
-                                <span>SQL</span>
-                                <span>Python</span>
-                                <span>Power BI</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-
-                <!-- Project 3 -->
-                <article class="project-card" data-category="web">
-                    <a href="https://github.com/ChiBao-v/Score-Input" target="_blank">
-                        <div class="project-media">
-                            <img src="images/score-input_project3.png" alt="Score Input Management System" class="project-img">
-                            <span class="project-badge">Web App</span>
-                        </div>
-
-                        <div class="project-body">
-                            <h3>Score Input Management System</h3>
-                            <p>
-                                A score management web application that supports structured score entry,
-                                data organization, and efficient academic record handling through a clean interface.
-                            </p>
-                            <div class="tech-stack">
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-
-                <!-- Project 4 -->
-                <article class="project-card" data-category=" da ml">
-                    <a href="https://github.com/ChiBao-v/Customer-Churn-Prediction-System" target="_blank">
-                        <div class="project-media">
-                            <img src="images/customer-churn-project4.png" alt="Customer Churn Prediction System" class="project-img">
-                            <span class="project-badge">ML & DA</span>
-                        </div>
-
-                        <div class="project-body">
-                            <h3>Customer Churn Prediction System</h3>
-                            <p>
-                                A machine learning and data analytics system that predicts customer churn probability,
-                                classifies risk levels, and provides recommended actions to support
-                                customer retention decisions.
-                            </p>
-                            <div class="tech-stack">
-                                <span>Python</span>
-                                <span>Streamlit</span>
-                                <span>FastAPI</span>
-                                <span>Machine Learning</span>
-                                <span>Data Analytics</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-
-                <!-- Project 5 -->
-                <article class="project-card" data-category=" web ai">
-                    <a href="https://github.com/ChiBao-v/Video-RAG-Assistant" target="_blank">
-                        <div class="project-media">
-                            <img src="images/video-rag-project5.png" alt="Video RAG Assistant" class="project-img">
-                            <span class="project-badge">Web & AI</span>
-                        </div>
-
-                        <div class="project-body">
-                            <h3>Video RAG Assistant</h3>
-                            <p>
-                                An AI-powered assistant that turns video content into searchable knowledge,
-                                using transcription, embeddings, and RAG to answer questions with
-                                context-aware responses.
-                            </p>
-                            <div class="tech-stack">
-                                <span>Python</span>
-                                <span>RAG</span>
-                                <span>LLM</span>
-                                <span>ytb-api</span>
-                                <span>gemini-api</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Awards -->
-    <section id="awards" class="section soft-section">
-        <div class="container">
-            <h2 class="section-title">Awards & Achievements</h2>
-
-            <div class="award-grid">
-                <a class="award-card" href="https://coursera.org/share/6b92c182998d89df0884185c8a5c3595" target="_blank">
-                    <i class="fas fa-certificate"></i>
-                    <span>Google Data Analytics Certificate</span>
-                </a>
-
-                <a class="award-card" href="https://drive.google.com/file/d/1HeokfU_4Iyr1ab5Z4UttNvWWauSI6UYi/view?usp=drive_link" target="_blank">
-                    <i class="fas fa-award"></i>
-                    <span>Young Scientists Conference 2024</span>
-                </a>
-
-                <a class="award-card" href="https://drive.google.com/file/d/1GxlXG-kNW6WbeNo119FzsQtoK6GIEVqJ/view?usp=drive_link" target="_blank">
-                    <i class="fas fa-award"></i>
-                    <span>Young Scientists Conference 2025</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="section">
-        <div class="container">
-            <h2 class="section-title">Skills</h2>
-
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <i class="fab fa-python"></i>
-                    <h3>Programming</h3>
-                    <p>Python, SQL, JavaScript, automation and scripting.</p>
+        <!-- ================= CONTACT ================= -->
+        <section id="contact" class="section contact-section">
+            <div class="container contact-grid">
+                <div>
+                    <p class="kicker"><span class="mono">07</span> Contact</p>
+                    <h2>Have a dataset that needs a decision?</h2>
+                    <p class="section-sub left">
+                        I'm looking for internship / junior roles in Data Analytics, Analytics Engineering
+                        or ML, especially in supply chain, logistics and fintech teams.
+                    </p>
+                    <ul class="contact-list">
+                        <li><i class="fa-regular fa-envelope"></i><a href="mailto:nguyenphamchibao757@gmail.com">nguyenphamchibao757@gmail.com</a></li>
+                        <li><i class="fa-solid fa-phone"></i><a href="tel:+84379439757">+84 379 439 757</a></li>
+                        <li><i class="fa-solid fa-location-dot"></i>Ho Chi Minh City, Vietnam</li>
+                        <li><i class="fa-brands fa-github"></i><a href="https://github.com/ChiBao-v" target="_blank" rel="noopener">github.com/ChiBao-v</a></li>
+                    </ul>
                 </div>
 
-                <div class="skill-card">
-                    <i class="fas fa-chart-pie"></i>
-                    <h3>Data Analytics</h3>
-                    <p>EDA, statistics, probability, visualization, insight discovery, Tableau, Power BI.</p>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fas fa-network-wired"></i>
-                    <h3>Machine Learning</h3>
-                    <p>Scikit-learn, PyTorch, TensorFlow, model evaluation.</p>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fas fa-brain"></i>
-                    <h3>AI Engineering</h3>
-                    <p>LLM applications, RAG pipelines, prompt engineering, embeddings, APIs, and AI systems.</p>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fas fa-tools"></i>
-                    <h3>Tools</h3>
-                    <p>Git/Github, Docker, PostgreSQL, AirFlow, MLflow, Grafana.</p>
-                </div>
+                <form class="contact-form" action="https://formspree.io/f/xrbkqdrp" method="POST">
+                    <div class="field-row">
+                        <label>Name<input type="text" name="name" required></label>
+                        <label>Email<input type="email" name="email" required></label>
+                    </div>
+                    <label>Company / role <span class="muted">(optional)</span><input type="text" name="company"></label>
+                    <label>Message<textarea name="message" rows="5" required></textarea></label>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-regular fa-paper-plane"></i> Send message
+                    </button>
+                    <p class="form-status" role="status"></p>
+                </form>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Contact -->
-    <section id="contact" class="section contact-section">
-        <div class="container contact-grid">
-            <div>
-                <p class="section-kicker">Contact</p>
-
-                <h2 class="section-title left">
-                    Let's build something useful from data
-                </h2>
-
-                <p class="section-subtitle left-text">
-                    Bạn có thể liên hệ qua form hoặc qua các nền tảng cá nhân của mình.
-                </p>
-            </div>
-
-            <form action="https://formspree.io/f/xrbkqdrp" method="POST">
-                <input type="text" name="name" placeholder="Your Name" required>
-
-                <input type="email" name="email" placeholder="Your Email" required>
-
-                <input type="text" name="phone" placeholder="Your Phone">
-
-                <textarea name="message" placeholder="Your Message" required></textarea>
-
-                <button type="submit" class="btn">
-                    <i class="fas fa-paper-plane"></i> Send Message
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer>
         <div class="container footer-content">
-            <p>© 2026 Nguyen Pham Chi Bao. All rights reserved.</p>
-
+            <p>© 2026 Nguyen Pham Chi Bao · Built with HTML, CSS &amp; vanilla JS</p>
             <div class="social-links">
-                <a href="https://github.com/ChiBao-v" target="_blank">
-                    <i class="fab fa-github"></i>
-                </a>
-
-                <a href="https://kaggle.com" target="_blank">
-                    <i class="fas fa-code"></i>
-                </a>
-
-                <a href="https://www.linkedin.com/in/ch%C3%AD-b%E1%BA%A3o-394bb535a/" target="_blank">
-                    <i class="fab fa-linkedin"></i>
-                </a>
+                <a href="https://github.com/ChiBao-v" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/ch%C3%AD-b%E1%BA%A3o-394bb535a/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#hero" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- ================= PROJECT MODAL ================= -->
+    <div class="modal" id="project-modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-top">
+                <div class="modal-title-wrap">
+                    <span class="modal-domain mono" id="modal-domain"></span>
+                    <h2 id="modal-title"></h2>
+                </div>
+                <div class="modal-top-actions">
+                    <a class="btn btn-ghost btn-sm" id="modal-github" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-github"></i> Repo
+                    </a>
+                    <button class="icon-btn" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
 
-    <script src="script.js"></script>
+            <div class="modal-tabs" role="tablist">
+                <button class="mtab active" data-tab="case" role="tab">Case study</button>
+                <button class="mtab" data-tab="gallery" role="tab">Gallery</button>
+                <button class="mtab" data-tab="readme" role="tab"><i class="fa-brands fa-github"></i> README</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="mpane active" data-pane="case" id="pane-case"></div>
+                <div class="mpane" data-pane="gallery" id="pane-gallery"></div>
+                <div class="mpane" data-pane="readme" id="pane-readme"></div>
+            </div>
+
+            <div class="modal-nav">
+                <button class="btn btn-ghost btn-sm" id="modal-prev"><i class="fa-solid fa-arrow-left"></i> <span></span></button>
+                <button class="btn btn-ghost btn-sm" id="modal-next"><span></span> <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox for gallery images -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="icon-btn lb-close" aria-label="Close image"><i class="fa-solid fa-xmark"></i></button>
+        <img alt="">
+        <p class="lb-caption"></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" defer></script>
+    <script src="projects.js" defer></script>
+    <script src="art.js" defer></script>
+    <script src="process.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

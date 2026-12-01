@@ -13,112 +13,41 @@ The website helps present personal branding, academic information, project exper
 
 ```text
 PORTFOLIO/
-├── .github/
-│   └── workflows/
-│       └── static.yml          # GitHub Actions workflow for static site deployment
-│
-├── images/                     # Images used in the portfolio
-│   ├── profile.jpg             # Profile image
-│   ├── rice_leaf_disease_project1.png
-│   ├── hr-analytics-project2.png
-│   └── score-input_project3.png
-│
-├── index.html                  # Main HTML file
-├── README.md                   # Project documentation
-├── script.js                   # JavaScript interactions
-└── styles.css                  # Main stylesheet
+├── .github/workflows/static.yml   # GitHub Pages deployment
+├── images/                        # Profile + project cover images
+│   └── icons/                     # Tech logos for the skills grid (Devicon / Simple Icons SVGs)
+├── index.html                     # Page layout (hero, focus, projects, process, skills, journey, contact)
+├── projects.js                    # Project data: case-study content, metrics, gallery, repo name
+├── script.js                      # Rendering, filters, case-study modal, live README loader
+├── styles.css                     # Design tokens, dark/light themes, responsive layout
+└── README.md
 ```
-
-## 📦 Main Files
-
-### 1. `index.html`
-
-The main HTML file that contains the full structure of the portfolio website.
-
-It includes the following sections:
-
-- Navbar
-- Hero section
-- About section
-- Education section
-- Projects section
-- Awards & Achievements section
-- Skills section
-- Contact section
-- Footer
-
-This file also connects external libraries such as Font Awesome, Google Fonts, Typed.js, Particles.js, jQuery, and local files including `styles.css` and `script.js`.
-
-### 2. `styles.css`
-
-The main CSS file used to style the whole website.
-
-It controls:
-
-- Layout and spacing
-- Typography
-- Color system
-- Light mode and dark mode
-- Navbar design
-- Hero section layout
-- Project cards
-- Skills cards
-- Awards cards
-- Contact form
-- Responsive design
-- Hover effects and animations
-
-The design uses CSS variables, making it easier to manage colors and theme changes.
-
-### 3. `script.js`
-
-The JavaScript file that adds interactivity to the website.
-
-Main functions include:
-
-- Dark mode and light mode toggle
-- Saving selected theme in local storage
-- Typed text animation in the hero section
-- Particles background animation
-- Smooth scrolling between sections
-- Mobile navigation menu toggle
-- Project category filtering
-- Fade-in animation when scrolling
-- Hero background parallax effect
-
-### 4. `images/`
-
-This folder contains all images used in the portfolio website.
-
-It includes the profile image and preview images for selected projects.
-
-### 5. `.github/workflows/static.yml`
-
-This file is used for GitHub Actions deployment.
-
-It helps deploy the portfolio automatically as a static website through GitHub Pages.
 
 ## ✨ Key Features
 
-- Modern and clean portfolio design
-- Fully responsive layout
-- Fixed navigation bar
-- Smooth scrolling effect
-- Dark mode and light mode support
-- Typing animation in the hero section
-- Animated particles background
-- Project filtering by category
-- Fade-in animation on scroll
-- Contact form integration with Formspree
-- Social media links
-- Mobile-friendly navigation menu
-- GitHub Pages deployment support
+- Positioning for **Data Analyst · Analytics Engineer · ML** roles in **Supply Chain & Fintech**
+- Hero "control tower" mini-dashboard with animated KPIs and a stock-style metrics ticker
+- Data-driven project cards (edit `projects.js` only) with filters by domain and role
+- **In-page case studies**: clicking a project opens a panel with
+  - *Case study*: problem, approach, key insights, impact, stack
+  - *Gallery*: dashboard screenshots loaded from the GitHub repo, with lightbox
+  - *README*: the repo's README fetched live from GitHub and rendered (marked + DOMPurify)
+- Deep links to any project: `index.html#project/logistics`
+- Dark / light theme (saved), scroll progress, reveal animations, reduced-motion support
+- AJAX contact form via Formspree
+
+## ➕ Adding a project
+
+1. Put a cover image in `images/`.
+2. Copy an object in `PROJECTS` inside `projects.js` and fill in `title`, `repo`, `domains`, `roles`, `metrics`, `problem`, `approach`, `insights`, `impact`, `gallery`.
+3. Gallery paths are relative to the project's GitHub repo (e.g. `images/01_Overview.png`).
 
 ## 📝 Notes
 
 - This is a static website, so it does not require a backend server.
 - The contact form uses Formspree to receive messages.
 - The selected theme is saved in local storage.
+- No build step: plain HTML/CSS/JS, external libs only from CDNs (Font Awesome, marked, DOMPurify).
 - The project can be deployed easily using GitHub Pages.
 - All main interactions are handled in `script.js`.
 - All visual styling is managed in `styles.css`.
