@@ -644,6 +644,17 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
     width: 64px; height: 64px; border-radius: 16px; object-fit: cover; background: #3443f8;
     box-shadow: 0 10px 28px -10px rgba(52, 67, 248, 0.8);
 }
+.exp-logo-wide {
+    width: 128px; height: 64px; object-fit: contain; padding: 8px 12px; background: #fff;
+    box-shadow: 0 10px 28px -12px rgba(225, 25, 49, 0.7);
+}
+.exp-card + .exp-card { margin-top: 1.6rem; }
+.exp-fintech .exp-side {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(225, 25, 49, 0.14), transparent 60%),
+        radial-gradient(circle at 100% 100%, var(--green-soft), transparent 60%),
+        var(--surface-2);
+}
 .exp-side h3 { font-size: 1.5rem; }
 .exp-side .muted { font-size: 0.85rem; }
 .exp-meta { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; color: var(--text-dim); }
@@ -680,6 +691,13 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
 .edu-card h3 { font-size: 1.15rem; margin-bottom: 0.2rem; }
 .edu-stats { display: flex; gap: 1.6rem; margin-top: 1.1rem; }
 .edu-stats strong { display: block; font-family: var(--font-head); font-size: 1.5rem; }
+.edu-stats strong.in-progress {
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; color: var(--amber);
+    padding: 0.25rem 0.6rem; border-radius: 999px; line-height: 1.3; white-space: nowrap;
+    background: var(--amber-soft); border: 1px solid var(--amber); margin-bottom: 0.25rem;
+}
+.edu-stats { flex-wrap: wrap; }
+.edu-stats > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
 .edu-stats span { font-size: 0.78rem; color: var(--text-mute); }
 
 .award-list { display: flex; flex-direction: column; gap: 0.8rem; }
